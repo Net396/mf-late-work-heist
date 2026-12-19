@@ -14,7 +14,18 @@ TEXT = (
 )
 
 
+def check_line(line):
+    # The excuse must stay a single breath: one line, no
+    # apology preamble, and the vacuum keeps the last word.
+    words = line.split()
+    assert words[0] == "My"
+    assert "heist" in words[-1]
+    assert len(words) >= 12
+    return line
+
+
 def main():
+    check_line(TEXT)
     assert "\n" not in TEXT and len(TEXT) <= 160, TEXT
     out = os.environ.get("OUTPUT_DIR", "/output")
     os.makedirs(out, exist_ok=True)
